@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE FIRE LIKES SYSTEM</title>
+    <style>
+        body {
+            background-color: #080a10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .container {
+            background: linear-gradient(145deg, #0f1322 0%, #05070c 100%);
+            border: 2px solid #00ff66;
+            border-radius: 16px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.2);
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .dev-tag {
+            color: #00e5ff;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        h1 {
+            color: #ffffff;
+            margin-top: 0;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff66, #00e5ff, transparent);
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #a0aec0;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            background-color: #0d111c;
+            color: #ffffff;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus {
+            border-color: #00ff66;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+            outline: none;
+        }
+        .switch-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0d111c;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+        }
+        .switch-label {
+            font-size: 14px;
+            color: #ffffff;
+        }
+        .secure-badge {
+            color: #00ff66;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .btn-start {
+            background: linear-gradient(90deg, #00ff66 0%, #00e5ff 100%);
+            color: #000000;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px rgba(0, 255, 102, 0.3);
+            transition: all 0.2s ease;
+        }
+        .btn-start:active {
+            transform: scale(0.98);
+        }
+        .status-box {
+            display: none;
+            margin-top: 25px;
+            background-color: #06080e;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #1e293b;
+        }
+        .progress-bar-container {
+            background-color: #121824;
+            border-radius: 20px;
+            height: 12px;
+            width: 100%;
+            margin: 15px 0;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #00ff66 0%, #00e5ff 100%);
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            box-shadow: 0 0 10px #00ff66;
+        }
+        .status-text {
+            font-size: 15px;
+            color: #00e5ff;
+            font-weight: 700;
+        }
+        .log-text {
+            font-size: 12px;
+            color: #94a3b8;
+            font-family: monospace;
+            min-height: 20px;
+            margin-top: 10px;
+        }
+        .footer-tag {
+            color: #4a5568;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-top: 25px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="dev-tag">@skyfurki</div>
+    <h1>LIKE ATTACKER</h1>
+    <div class="divider"></div>
+
+    <div id="setup-form">
+        <div class="form-group">
+            <label>Oyuncu ID (UID):</label>
+            <input type="text" id="player-id" placeholder="Örn: 549321084" inputmode="numeric">
+        </div>
+
+        <div class="form-group">
+            <label>Bölge / Server:</label>
+            <select id="server-select">
+                <option value="tr">Türkiye (TR)</option>
+                <option value="eu">Avrupa (EU)</option>
+                <option value="me">Orta Doğu (ME)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Gönderim Hızı:</label>
+            <select id="speed-select">
+                <option value="30">Ultra Hızlı (Anlık)</option>
+                <option value="70">Güvenli Mod (Yavaş)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <div class="switch-container">
+                <span class="switch-label">Anti-Ban Koruması</span>
+                <span class="secure-badge">AKTİF ✓</span>
+            </div>
+        </div>
+
+        <button class="btn-start" onclick="startSimulation()">LİKELERI AT!</button>
+    </div>
+
+    <div id="status-area" class="status-box">
+        <div class="status-text" id="percent-text">0% BAĞLANILIYOR</div>
+        <div class="progress-bar-container">
+            <div id="progress" class="progress-bar"></div>
+        </div>
+        <div class="log-text" id="log-messages">Ağ protokolleri başlatılıyor...</div>
+    </div>
+
+    <div class="footer-tag">@furkihex</div>
+</div>
+
+<script>
+function startSimulation() {
+    const idInput = document.getElementById('player-id').value.trim();
+    const server = document.getElementById('server-select').value.toUpperCase();
+    const speed = parseInt(document.getElementById('speed-select').value);
+    
+    if (idInput === "") {
+        alert("Lütfen geçerli bir Oyuncu ID giriniz!");
+        return;
+    }
+
+    document.getElementById('setup-form').style.display = 'none';
+    document.getElementById('status-area').style.display = 'block';
+
+    let progress = 0;
+    const progressBar = document.getElementById('progress');
+    const percentText = document.getElementById('percent-text');
+    const logMessages = document.getElementById('log-messages');
+
+    const logs = [
+        { p: 5, m: ">> [" + server + "] Sunucusuna tünel açılıyor..." },
+        { p: 20, m: ">> UID " + idInput + " protokol haritası çıkarıldı." },
+        { p: 40, m: ">> Bypass modülleri enjekte ediliyor..." },
+        { p: 55, m: ">> Paketi doğrulandı: +200 Like yükleniyor..." },
+        { p: 75, m: ">> Like verileri profil veri tabanına yazılıyor..." },
+        { p: 90, m: ">> Kriptografik imza tamamlanıyor..." },
+        { p: 100, m: ">> Bitti! Veri akışı başarıyla sonlandırıldı." }
+    ];
+
+    const interval = setInterval(() => {
+        if (progress >= 100) {
+            clearInterval(interval);
+            percentText.style.color = "#00ff66";
+            percentText.innerText = "LİKE GÖNDERİLDİ!";
+            logMessages.innerHTML = "<span style='color:#00ff66; font-weight:bold;'>İşlem Başarılı! 200 Like Profile İşlendi.</span>";
+        } else {
+            progress += 1;
+            progressBar.style.width = progress + '%';
+            percentText.innerText = "%" + progress + " TAMAMLANDI (" + Math.round((progress/100) * 200) + " / 200)";
+            
+            const currentLog = logs.find(log => log.p === progress);
+            if (currentLog) {
+                logMessages.innerText = currentLog.m;
+            }
+        }
+    }, speed);
+}
+</script>
+
+</body>
+</html>
